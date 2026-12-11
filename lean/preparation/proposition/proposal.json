@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer and let $G$ be any simple connected graph on $n$ vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry $A_{ij}$ equals $1$ if vertices $i$ and $j$ are adjacent and equals $0$ otherwise.",
+      "id": "adjacency-matrix",
+      "lean_fragment": "let A : Matrix (Fin n) (Fin n) ℝ := fun i j => if G.Adj i j then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Simple spectrum means that each eigenvalue has algebraic multiplicity one.",
+      "id": "simple-spectrum",
+      "lean_fragment": "let p := A.charpoly\n    p.Splits → p.roots.Nodup →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then there exists a binary vector $b\\in\\{0,1\\}^n$ such that",
+      "id": "binary-witness",
+      "lean_fragment": "∃ b : Fin n → ℝ,\n        (∀ i, b i = 0 ∨ b i = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{span}_{\\mathbb R}\\{b,Ab,\\ldots,A^{n-1}b\\}=\\mathbb R^n.",
+      "id": "controllability",
+      "lean_fragment": "Submodule.span ℝ (Set.range (fun k : Fin n => (A ^ k.val).mulVec b)) = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fafb2b648d8a1bf7aa1244cf429085e5cb02ab74",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the all-orders conjecture for simple connected graphs. It specifies the real adjacency matrix, tests simple spectrum through its characteristic polynomial, and asks for a zero-or-one input whose successive images linearly span the full vertex space.",
+      "credit": "Cesar O. Aguilar stated the adjacency matrix conjecture in the first arXiv version of Strongly uncontrollable network topologies, dated fourteen November twenty nineteen. The conjecture is in the introduction and the last paragraph of Section Four, and the definition in Section Four specifies strong uncontrollability.",
+      "motivation": "Aguilar reported finding no strongly uncontrollable connected graph with at most ten vertices when using adjacency matrices. He asked whether simple adjacency spectrum guarantees that one scalar signal broadcast to a chosen subset of vertices can control the whole system at every positive order.",
+      "statement": "Let $n$ be a positive integer and let $G$ be any simple connected graph on $n$ vertices. Suppose its real adjacency matrix $A$ has simple spectrum. Then there exists a binary vector $b\\in\\{0,1\\}^n$ such that\n$$\n\\operatorname{span}_{\\mathbb R}\\{b,Ab,\\ldots,A^{n-1}b\\}=\\mathbb R^n.\n$$",
+      "title": "Aguilar’s conjecture on binary controllability of adjacency matrices"
+    },
+    "zh": {
+      "contribution": "Lean 将猜想表述为关于任意正阶简单连通图的命题。它用实邻接矩阵的特征多项式刻画单谱，要求存在一个坐标只取零或一的输入向量，使该向量及其经邻接矩阵反复作用得到的向量线性张成整个顶点空间。",
+      "credit": "Cesar O. Aguilar 在二〇一九年十一月十四日的《Strongly uncontrollable network topologies》arXiv 第一版提出这项邻接矩阵猜想。猜想见引言和第四节末段，强不可控性的定义见第四节。",
+      "motivation": "Aguilar 报告说，在顶点数至多为十的连通图中，数值检查未发现使用邻接矩阵时强不可控的图。他猜想，只要邻接矩阵具有单谱，无论图有多少个顶点，都能把同一个标量信号施加给适当选出的顶点，使整个系统可控。",
+      "statement": "设 $n$ 为正整数，$G$ 为任意一个有 $n$ 个顶点的简单连通图。若其在实数域上的邻接矩阵 $A$ 具有单谱，则存在二元向量 $b\\in\\{0,1\\}^n$，使得\n$$\n\\operatorname{span}_{\\mathbb R}\\{b,Ab,\\ldots,A^{n-1}b\\}=\\mathbb R^n.\n$$",
+      "title": "Aguilar 的邻接矩阵二元输入可控性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045430-6114-AguilarAdjacencyMatrixBinaryControllability",
+  "review_scope": {
+    "boundary_cases": "The graph of order one is included. Its zero adjacency matrix has a single root of multiplicity one and the binary input with entry one spans the vertex space using the zeroth power. Order zero is excluded by the positive-order hypothesis.",
+    "correspondence": {
+      "conclusion": "For each admissible graph there is a binary real input vector whose images under the adjacency matrix powers from zero through the order minus one span the entire real vertex space.",
+      "correspondence": "In classical logic, the nonexistence of an admissible graph for which every binary input fails controllability is equivalent to the existence of at least one controllable binary input for each admissible graph. The finite power span is the paper’s single-input criterion.",
+      "definitions": "Section Two defines simple spectrum, binary vectors, adjacency and single-input controllability. Definition Four dot One states strong uncontrollability for simple connected graphs and the following paragraph extends the definition to the adjacency matrix.",
+      "hypotheses": "The admissible graph is finite, simple, connected and of positive order. Its real adjacency matrix has simple spectrum. Real splitting is automatic by symmetry, and distinct roots express algebraic multiplicity one.",
+      "reviewer": "site-review-dg_5JWC8u9qZJXhx5yyMVfu4Mn2L1RX6SwqXMF7BKXA",
+      "scope": "The conjecture is stated for adjacency matrices at every positive order. Aguilar’s numerical search covers orders at most ten, and the separate twin graph conjecture asks for Laplacian witnesses with maximal twin counts.",
+      "source_statement": "In the first arXiv version, Aguilar conjectures in the introduction and at the end of Section Four that strongly uncontrollable graphs using the adjacency matrix do not exist."
+    },
+    "dependencies": "The Lean target imports Mathlib for finite simple graphs, real matrices, characteristic polynomials and real submodule spans. The correspondence uses the spectral theorem for real symmetric matrices, Section Two’s spanning criterion and classical quantifier negation.",
+    "domains": "Every finite graph of positive order can be labelled by the Lean finite index type of that cardinality. Relabelling simultaneously permutes the vertex coordinates of the matrix and vector and preserves both the characteristic polynomial and the spanning property.",
+    "nonvacuity": "The one-vertex graph satisfies the connectivity and spectral hypotheses. The all-zero binary vector belongs to the input domain but only spans the zero subspace, so the success condition requires a genuine witness at every positive order.",
+    "preparer": "site-publication-fafb2b648d8a1bf7aa1244cf429085e5cb02ab74",
+    "reviewer": "site-review-dg_5JWC8u9qZJXhx5yyMVfu4Mn2L1RX6SwqXMF7BKXA",
+    "source_sha256": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21",
+    "target_digest": "ea12e9a160b4895d2ee5994f7595c80ad444166a36676a75afd4dd218875f755"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cesar O. Aguilar"
+    ],
+    "locator": "Introduction, page one, right column, and Section Four, final paragraph, page seven, left column. The definitions are in Section Two, subsection A, page two, and Definition Four dot One, page five, right column.",
+    "path": "README.md",
+    "prior_credit": "Cesar O. Aguilar stated the conjecture in the first arXiv version of Strongly uncontrollable network topologies.",
+    "revision": "fafb2b648d8a1bf7aa1244cf429085e5cb02ab74",
+    "sha256": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21"
+  },
+  "source_digest": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21",
+  "sources": {
+    "README.md": {
+      "sha256": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n → G.Connected →\n    let A : Matrix (Fin n) (Fin n) ℝ := fun i j => if G.Adj i j then 1 else 0\n    let p := A.charpoly\n    p.Splits → p.roots.Nodup →\n      ∃ b : Fin n → ℝ,\n        (∀ i, b i = 0 ∨ b i = 1) ∧\n          Submodule.span ℝ (Set.range (fun k : Fin n => (A ^ k.val).mulVec b)) = ⊤\n",
+    "state": "preparing",
+    "target_digest": "ea12e9a160b4895d2ee5994f7595c80ad444166a36676a75afd4dd218875f755"
+  },
+  "target_id": "proposition"
+}
