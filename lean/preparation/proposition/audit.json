@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex connected graph is included. The explicit strict positivity condition excludes the empty vertex set.",
+      "clause": "graph-domain",
+      "conclusion": "The controllability obligation applies to every eligible graph of each positive order, with the binary witness allowed to depend on the graph.",
+      "definitions": "A Lean simple graph has symmetric, irreflexive adjacency, matching the undirected, unweighted and loop-free graphs in Section Two.",
+      "dependencies": "A bijection from any finite vertex set to the index type transports connectivity, the adjacency matrix and the spanning condition.",
+      "hypotheses": "Strictly positive order and connectivity are antecedents for each graph before testing its adjacency matrix for simple spectrum.",
+      "nonvacuity": "The unique graph on one vertex is connected and its adjacency characteristic polynomial is linear with a simple root.",
+      "quantifiers": "The universal quantifiers range over every natural number of positive value and every graph carried by the corresponding finite index type.",
+      "scope_and_credit": "Aguilar uses simple connected graphs in Definition Four dot One, with binary inputs of positive length specified in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries are zero by irreflexivity, and at order one the matrix consists of that single zero entry.",
+      "clause": "adjacency-matrix",
+      "conclusion": "The defined adjacency matrix supplies the characteristic polynomial in the antecedent and every matrix power in the span condition.",
+      "definitions": "Each real matrix entry is one for an adjacent pair and zero otherwise, matching the unit edge weights of a simple graph.",
+      "dependencies": "Section Two, subsection A defines adjacency entries from edge weights, and the simple graph definition specializes all edge weights to one.",
+      "hypotheses": "Symmetry and irreflexivity give a real symmetric adjacency matrix with zero diagonal for every eligible simple graph.",
+      "nonvacuity": "For the connected graph on two vertices the off-diagonal entries are one and the diagonal entries are zero, distinguishing edges from nonedges.",
+      "quantifiers": "The matrix is determined by the currently quantified graph. Both indices range over all of its vertices, including equal indices.",
+      "scope_and_credit": "Aguilar explicitly names the adjacency matrix in the conjecture. The Laplacian and the signless Laplacian are separate matrices discussed in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph of order one the characteristic polynomial has exactly one simple root at zero, satisfying both spectral antecedents.",
+      "clause": "simple-spectrum",
+      "conclusion": "The binary input is required once the adjacency spectrum is simple. Repeated adjacency eigenvalues lie outside the conjecture’s premise.",
+      "definitions": "The characteristic polynomial splits over the reals and its multiset of roots has no duplicated entries, which expresses simple spectrum.",
+      "dependencies": "The correspondence uses the spectral theorem for real symmetric matrices and the characteristic polynomial characterization of algebraic multiplicity.",
+      "hypotheses": "Symmetry of the real adjacency matrix ensures full real splitting by the spectral theorem for every admissible graph.",
+      "nonvacuity": "The adjacency matrix of the two-vertex edge has the two distinct real eigenvalues one and negative one, so it also meets the spectral premise.",
+      "quantifiers": "The spectral hypothesis is evaluated separately for each graph, and algebraic multiplicity one is required for every characteristic root.",
+      "scope_and_credit": "Section Two defines simple spectrum by algebraic multiplicity one, and the adjacency version of Definition Four dot One applies it to the adjacency matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates can all equal zero or all equal one in the input domain. At order one the coordinate equal to one is a controllable witness.",
+      "clause": "binary-witness",
+      "conclusion": "The same binary vector must satisfy the full-span condition. Classical quantifier negation equates its existence with failure of universal binary uncontrollability for this graph.",
+      "definitions": "A vector is represented as a function from the finite vertex index type to the reals, with each value equal to zero or one.",
+      "dependencies": "Section Two defines the binary input set. Classical quantifier negation changes universal failure for all binary vectors into the existence of a successful one upon negation.",
+      "hypotheses": "The vector is sought under the positive-order, simple connected graph and simple adjacency spectrum assumptions already stated.",
+      "nonvacuity": "There are binary vectors for every vertex set, and a successful witness at positive order must be nonzero to span the whole space.",
+      "quantifiers": "For each graph meeting the assumptions there exists one real input vector, and every coordinate of that vector must be binary.",
+      "scope_and_credit": "Aguilar uses one shared scalar input specified by a binary vector, and the choice of the vector may depend on the graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the exponent range consists only of zero, so the spanning family consists of the input vector itself.",
+      "clause": "controllability",
+      "conclusion": "Equality with the top submodule is the spanning criterion for controllability of the pair consisting of the adjacency matrix and the selected input vector.",
+      "definitions": "Multiplication by each matrix power produces a real vertex vector, and the linear span of their range is compared with the whole real vertex space.",
+      "dependencies": "Section Two, subsection A states that single-input controllability is equivalent to the span of these successive matrix images being the entire real space.",
+      "hypotheses": "Every vector in the span comes from the same real adjacency matrix and the same binary input satisfying the preceding coordinate constraint.",
+      "nonvacuity": "The all-zero input fails to span the positive-dimensional vertex space, while the coordinate-one input spans the one-vertex space.",
+      "quantifiers": "For the one chosen binary witness, all powers indexed by the finite type are included, from exponent zero through the order minus one.",
+      "scope_and_credit": "The span criterion comes from Aguilar’s account of linear single-input control in Section Two, and the adjacency application is his separate conjecture in Section Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50e34a77e574104bc55a03fbb789741e17da2e217ad13ab156746f0c1aab68a8",
+  "repository": "lean4human/L4H-20261211-045430-6114-AguilarAdjacencyMatrixBinaryControllability",
+  "reviewer_operation": "site-review-dg_5JWC8u9qZJXhx5yyMVfu4Mn2L1RX6SwqXMF7BKXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and the final paragraph of Section Four state one adjacency matrix conjecture. Section Two gives the positive-order binary inputs, adjacency entries, algebraic multiplicity definition and finite spanning criterion. Definition Four dot One and the following paragraph supply the simple connected graph domain and the universal binary failure predicate for strong uncontrollability. Applying classical negation preserves the universal graph quantifier while giving an existential binary witness whose matrix images span the real space. Real splitting follows from symmetry, and graph relabelling preserves the whole statement. The numerical checks through order ten motivate the all-orders claim. The Laplacian twin graph existence conjecture has its own statement in Section Three and a separate formal witness.",
+  "source_digest": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21",
+  "target_id": "proposition"
+}

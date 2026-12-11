@@ -24,6 +24,30 @@
           "value": "这一猜想问的是，邻接矩阵的单谱能否保证存在一组顶点，使它们接收同一个标量控制信号时系统可控。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph of order one is included. Its zero adjacency matrix has a single root of multiplicity one and the binary input with entry one spans the vertex space using the zeroth power. Order zero is excluded by the positive-order hypothesis.",
+        "correspondence": {
+          "conclusion": "For each admissible graph there is a binary real input vector whose images under the adjacency matrix powers from zero through the order minus one span the entire real vertex space.",
+          "correspondence": "In classical logic, the nonexistence of an admissible graph for which every binary input fails controllability is equivalent to the existence of at least one controllable binary input for each admissible graph. The finite power span is the paper’s single-input criterion.",
+          "definitions": "Section Two defines simple spectrum, binary vectors, adjacency and single-input controllability. Definition Four dot One states strong uncontrollability for simple connected graphs and the following paragraph extends the definition to the adjacency matrix.",
+          "hypotheses": "The admissible graph is finite, simple, connected and of positive order. Its real adjacency matrix has simple spectrum. Real splitting is automatic by symmetry, and distinct roots express algebraic multiplicity one.",
+          "reviewer": "site-review-dg_5JWC8u9qZJXhx5yyMVfu4Mn2L1RX6SwqXMF7BKXA",
+          "scope": "The conjecture is stated for adjacency matrices at every positive order. Aguilar’s numerical search covers orders at most ten, and the separate twin graph conjecture asks for Laplacian witnesses with maximal twin counts.",
+          "source_statement": "In the first arXiv version, Aguilar conjectures in the introduction and at the end of Section Four that strongly uncontrollable graphs using the adjacency matrix do not exist."
+        },
+        "dependencies": "The Lean target imports Mathlib for finite simple graphs, real matrices, characteristic polynomials and real submodule spans. The correspondence uses the spectral theorem for real symmetric matrices, Section Two’s spanning criterion and classical quantifier negation.",
+        "domains": "Every finite graph of positive order can be labelled by the Lean finite index type of that cardinality. Relabelling simultaneously permutes the vertex coordinates of the matrix and vector and preserves both the characteristic polynomial and the spanning property.",
+        "evidence": {
+          "audit_sha256": "ae00068fcf553f3266197a6032c1d12fed53b1830c3f4e0db85d216195dde277",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50e34a77e574104bc55a03fbb789741e17da2e217ad13ab156746f0c1aab68a8"
+        },
+        "nonvacuity": "The one-vertex graph satisfies the connectivity and spectral hypotheses. The all-zero binary vector belongs to the input domain but only spans the zero subspace, so the success condition requires a genuine witness at every positive order.",
+        "preparer": "site-publication-fafb2b648d8a1bf7aa1244cf429085e5cb02ab74",
+        "reviewer": "site-review-dg_5JWC8u9qZJXhx5yyMVfu4Mn2L1RX6SwqXMF7BKXA",
+        "source_sha256": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21",
+        "target_digest": "ea12e9a160b4895d2ee5994f7595c80ad444166a36676a75afd4dd218875f755"
+      },
       "source": {
         "authors": [
           "Cesar O. Aguilar"
@@ -34,7 +58,7 @@
         "revision": "fafb2b648d8a1bf7aa1244cf429085e5cb02ab74",
         "sha256": "39bfd4a0ce867df716d02e748126164acb0c64228fff15191267a512d8157e21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea12e9a160b4895d2ee5994f7595c80ad444166a36676a75afd4dd218875f755"
     }
   }
